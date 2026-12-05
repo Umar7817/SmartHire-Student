@@ -1,0 +1,413 @@
+
+/* SMART HIRE - LOGIN PAGE */
+
+.auth-page {
+  min-height: 100vh;
+  padding: 25px 5%;
+  background: var(--mist);
+  font-family: var(--f-body);
+  color: var(--ink);
+}
+
+.auth-top {
+  max-width: 1250px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 65px;
+}
+
+.auth-container {
+  max-width: 1150px;
+  min-height: 650px;
+  margin: 35px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 65px rgba(13, 16, 38, .08);
+}
+
+/* LEFT SIDE */
+
+.auth-info {
+  padding: 65px 55px;
+  background: var(--ink);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-eyebrow {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 17px;
+}
+
+.auth-info .auth-eyebrow {
+  color: #AEB2FF;
+}
+
+.auth-info h1 {
+  font-family: var(--f-display);
+  font-size: clamp(38px, 4vw, 53px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  max-width: 460px;
+}
+
+.auth-info > p {
+  margin-top: 20px;
+  color: #B8BED5;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 430px;
+}
+
+.auth-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+  margin-top: 35px;
+}
+
+.auth-feature > span {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(255,255,255,.1);
+  color: #B8BDFF;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.auth-feature strong {
+  font-family: var(--f-display);
+  font-size: 16px;
+}
+
+.auth-feature p {
+  color: #A7AEC9;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* RIGHT SIDE */
+
+.auth-main {
+  padding: 45px;
+  display: grid;
+  place-items: center;
+}
+
+.auth-box {
+  width: 100%;
+  max-width: 410px;
+}
+
+.auth-box h2 {
+  font-family: var(--f-display);
+  font-size: 31px;
+  letter-spacing: -1px;
+}
+
+.auth-description {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* ROLE TABS */
+
+.role-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  padding: 5px;
+  margin: 28px 0;
+  background: var(--mist);
+  border-radius: 11px;
+}
+
+.role-tabs button {
+  border: none;
+  background: transparent;
+  padding: 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.role-tabs button:hover {
+  color: var(--accent);
+}
+
+.role-tabs button.active {
+  background: white;
+  color: var(--accent);
+  box-shadow: 0 2px 8px rgba(13,16,38,.08);
+}
+
+/* FORM */
+
+.field {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.field > span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field input {
+  width: 100%;
+  height: 49px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+  color: var(--ink);
+  background: white;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.field input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+
+.field input::placeholder {
+  color: #A2A8BD;
+}
+
+/* PASSWORD */
+
+.password-input {
+  position: relative;
+}
+
+.password-input input {
+  padding-right: 65px;
+}
+
+.password-input button {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* OPTIONS */
+
+.auth-options {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 0 23px;
+  font-size: 12px;
+}
+
+.auth-options a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* SUBMIT BUTTON */
+
+.auth-submit {
+  width: 100%;
+  min-height: 50px;
+  border: none;
+  border-radius: 9px;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.auth-submit:hover {
+  background: var(--deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(43,47,217,.2);
+}
+
+.auth-submit:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* DEMO LOGIN */
+
+.demo-login {
+  margin-top: 25px;
+  padding: 17px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  text-align: center;
+  background: #FAFAFE;
+}
+
+.demo-login p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.demo-login button {
+  margin-top: 7px;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* BOTTOM */
+
+.auth-switch {
+  text-align: center;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.auth-switch a {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.alert.error {
+  padding: 11px 13px;
+  margin-bottom: 18px;
+  background: #FFF0EF;
+  border: 1px solid #FFD2CF;
+  color: #B42D27;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* ROLE THEMES */
+
+.auth-page[data-role="student"] {
+  --accent: #2B2FD9;
+  --deep: #161A8F;
+  --tint: #E8E9FD;
+}
+
+.auth-page[data-role="recruiter"] {
+  --accent: #0B8F80;
+  --deep: #075C53;
+  --tint: #DDF3EF;
+}
+
+.auth-page[data-role="officer"] {
+  --accent: #A65B0B;
+  --deep: #6E3A05;
+  --tint: #FBEBD6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .auth-container {
+    grid-template-columns: 1fr;
+    max-width: 550px;
+  }
+
+  .auth-info {
+    padding: 40px;
+  }
+
+  .auth-info h1 {
+    font-size: 38px;
+  }
+
+  .auth-feature {
+    margin-top: 22px;
+  }
+
+  .auth-main {
+    padding: 40px;
+  }
+}
+
+@media (max-width: 500px) {
+  .auth-page {
+    padding: 15px;
+  }
+
+  .auth-container {
+    margin: 20px auto;
+    border-radius: 15px;
+  }
+
+  .auth-info {
+    padding: 30px 24px;
+  }
+
+  .auth-info h1 {
+    font-size: 34px;
+  }
+
+  .auth-main {
+    padding: 30px 22px;
+  }
+
+  .auth-box h2 {
+    font-size: 26px;
+  }
+}
+
+
+
+/* STUDENT REGISTER PAGE */
+
+.auth-page[data-role="student"] .auth-box form {
+  margin-top: 28px;
+}
+
+.auth-page[data-role="student"] .auth-box .field {
+  margin-bottom: 17px;
+}
+
+.auth-page[data-role="student"] .auth-box .auth-submit {
+  margin-top: 5px;
+}
+
+.auth-page[data-role="student"] .auth-top > .auth-switch {
+  margin-top: 0;
+  text-decoration: none;
+}
+
+.auth-page[data-role="student"] .auth-top > .auth-switch:hover {
+  color: var(--accent);
+}
+
+.auth-page[data-role="student"] .auth-box .auth-switch a {
+  text-decoration: none;
+}
+
+.auth-page[data-role="student"] .auth-box .auth-switch a:hover {
+  text-decoration: underline;
+}
