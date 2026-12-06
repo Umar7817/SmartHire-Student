@@ -37,6 +37,8 @@ const [resumeText, setResumeText] = useState('');
 
   const [message, setMessage] = useState('');
   const [selectedAssessment, setSelectedAssessment] = useState(null);
+  const [availableAssessments, setAvailableAssessments] = useState([]);
+const [loadingAssessments, setLoadingAssessments] = useState(true);
   const [loadingJobs, setLoadingJobs] = useState(true);
 
   const menu = [
@@ -350,6 +352,54 @@ const fetchInterviews = async () => {
     setLoadingInterviews(false);
   }
 };
+
+
+// LOAD PUBLISHED ASSESSMENTS FROM SUPABASE
+const fetchAssessments = async () => {
+  if (!user?.id) {
+    setLoadingAssessments(false);
+    return;
+  }
+
+  setLoadingAssessments(true);
+
+  try {
+    console.log('Logged-in student ID:', user.id);
+
+    const { data, error } = await supabase
+      .from('assessments')
+      .select(`
+        id,
+        job_id,
+        title,
+        description,
+        duration_minutes,
+        total_marks,
+        passing_marks,
+        status
+      `)
+      .eq('status', 'published')
+      .order('created_at', { ascending: false });
+
+    console.log('Assessment data:', data);
+    console.log('Assessment error:', error);
+
+    if (error) throw error;
+
+    setAvailableAssessments(data || []);
+
+  } catch (error) {
+    console.error('Assessment fetch error:', error);
+    setMessage(error.message || 'Unable to load assessments.');
+  } finally {
+    setLoadingAssessments(false);
+  }
+};
+
+useEffect(() => {
+  fetchAssessments();
+}, [user?.id]);
+
 
 useEffect(() => {
   fetchInterviews();
@@ -1216,93 +1266,61 @@ if (aiError) {
     </div>
   );
 };
-  // ASSESSMENTS
-  const renderAssessments = () => (
-    <section className="student-panel">
-      <div className="panel-heading">
-        <div>
-          <h3>Assessments</h3>
-          <p>Test your skills and prepare for placements</p>
-        </div>
+  
+// ASSESSMENTS
+const renderAssessments = () => (
+  <section className="student-panel">
+    <div className="panel-heading">
+      <div>
+        <h3>Available Assessments</h3>
+        <p>Assessments assigned to your applied jobs</p>
       </div>
+    </div>
 
+    {loadingAssessments ? (
+      <p className="job-empty">Loading assessments...</p>
+    ) : availableAssessments.length === 0 ? (
+      <p className="job-empty">
+        No assessments available right now.
+      </p>
+    ) : (
       <div className="recommended-grid">
-        {[
-          'Aptitude Assessment',
-          'Technical Fundamentals'
-        ].map((test, i) => (
-          <article className="recommended-card" key={test}>
-            <div className="company-avatar">{i + 1}</div>
-            <h4>{test}</h4>
-            <p>
-              {i === 0
-                ? 'Quantitative aptitude and logical reasoning'
-                : 'Programming and computer science basics'}
-            </p>
-            <div className="job-details">
-              <span>20 Questions</span>
-              <span>20 Minutes</span>
+        {availableAssessments.map((assessment, index) => (
+          <article
+            className="recommended-card"
+            key={assessment.id}
+          >
+            <div className="company-avatar">
+              {index + 1}
             </div>
-            <button onClick={() => setSelectedAssessment(test)}>
-              Start Assessment →
-            </button>
+
+            <h4>{assessment.title}</h4>
+
+            <p>
+              {assessment.description || 'Assessment for your applied job'}
+            </p>
+
+            <div className="job-details">
+              <span>{assessment.duration_minutes} Minutes</span>
+              <span>{assessment.total_marks} Marks</span>
+            </div>
+
+            <p>
+              Passing Marks: {assessment.passing_marks}
+            </p>
+
+            <button
+  type="button"
+  onClick={() => setSelectedAssessment(assessment)}
+>
+  Start Assessment →
+</button>
           </article>
         ))}
       </div>
-
-      <div className="student-panel" style={{ marginTop: 25 }}>
-        <div className="panel-heading">
-          <div>
-            <h3>My Assessment History</h3>
-            <p>Your previous test results</p>
-          </div>
-        </div>
-
-        {(() => {
-          let allResults = {};
-
-          try {
-            allResults = JSON.parse(
-              localStorage.getItem('smart_hire_assessment_results') || '{}'
-            );
-          } catch {
-            allResults = {};
-          }
-
-          const studentKey =
-            localStorage.getItem('smart_hire_session') || 'guest';
-
-          const history = allResults[studentKey] || [];
-
-          return history.length > 0 ? (
-            history.map((result, index) => (
-              <div className="application-row" key={index}>
-                <div className="company-avatar">✓</div>
-
-                <div className="application-info">
-                  <strong>{result.type}</strong>
-                  <span>{result.date}</span>
-                </div>
-
-                <div className="application-meta">
-                  <span className={`application-status ${result.status === 'Passed' ? 'shortlisted' : 'under-review'}`}>
-                    {result.status}
-                  </span>
-                  <small>
-                    {result.score}/{result.total} · {result.percentage}%
-                  </small>
-                </div>
-              </div>
-            ))
-          ) : (
-            <p style={{ padding: 20, color: '#9296a9' }}>
-              No assessment history yet. Complete a test to see your result here.
-            </p>
-          );
-        })()}
-      </div>
-    </section>
-  );
+    )}
+  </section>
+);
 
   const sections = {
     Dashboard: renderDashboard,
@@ -1315,14 +1333,13 @@ if (aiError) {
   };
 
   if (selectedAssessment) {
-    return (
-      <Assessment
-        type={selectedAssessment}
-        onBack={() => setSelectedAssessment(null)}
-      />
-    );
-  }
-
+  return (
+    <Assessment
+      assessment={selectedAssessment}
+      onBack={() => setSelectedAssessment(null)}
+    />
+  );
+}
   return (
     <div className="student-layout">
       <aside className="student-sidebar">
